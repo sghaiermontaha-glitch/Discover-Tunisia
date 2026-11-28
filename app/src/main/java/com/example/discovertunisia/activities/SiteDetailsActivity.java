@@ -32,7 +32,7 @@ public class SiteDetailsActivity extends AppCompatActivity {
     private String siteId;
     private double latitude;
     private double longitude;
-
+    private Button btnAddItinerary;
     private static final String FAVORITES_KEY = "favorite_sites";
 
     @Override
@@ -49,7 +49,7 @@ public class SiteDetailsActivity extends AppCompatActivity {
 
         btnDetailFavorite = findViewById(R.id.btnDetailFavorite);
         btnOpenMap = findViewById(R.id.btnOpenMap);
-
+        btnAddItinerary = findViewById(R.id.btnAddItinerary);
         Intent intent = getIntent();
 
         siteId = intent.getStringExtra("siteId");
@@ -86,6 +86,7 @@ public class SiteDetailsActivity extends AppCompatActivity {
 
         // Bouton Google Maps
         btnOpenMap.setOnClickListener(v -> openMap());
+        btnAddItinerary.setOnClickListener(v -> addToItinerary());
     }
 
     private void updateFavoriteButton() {
@@ -166,5 +167,36 @@ public class SiteDetailsActivity extends AppCompatActivity {
             ).show();
         }
     }
+    private void addToItinerary() {
 
+        Set<String> itinerary = new HashSet<>(
+                preferences.getStringSet(
+                        "itinerary_sites",
+                        new HashSet<>()
+                )
+        );
+
+        if (itinerary.contains(siteId)) {
+
+            Toast.makeText(
+                    this,
+                    "Ce lieu existe déjà dans votre itinéraire",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+        } else {
+
+            itinerary.add(siteId);
+
+            preferences.edit()
+                    .putStringSet("itinerary_sites", itinerary)
+                    .apply();
+
+            Toast.makeText(
+                    this,
+                    "Lieu ajouté à votre itinéraire ❤️",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
+    }
 }

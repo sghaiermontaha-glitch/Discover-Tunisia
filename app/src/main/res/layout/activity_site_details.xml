@@ -86,6 +86,17 @@
 
 
             <Button
+                android:id="@+id/btnAddItinerary"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="Ajouter à mon itinéraire +"
+                android:textColor="@color/text_white"
+                android:textStyle="bold"
+                android:backgroundTint="@color/secondary"
+                android:layout_marginTop="12dp"/>
+
+
+            <Button
                 android:id="@+id/btnOpenMap"
                 android:layout_width="match_parent"
                 android:layout_height="55dp"

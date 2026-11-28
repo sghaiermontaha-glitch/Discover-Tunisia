@@ -76,6 +76,22 @@
         android:backgroundTint="@color/accent"
         android:elevation="4dp"/>
 
+    <!-- Itinerary Button -->
+    <Button
+        android:id="@+id/btnOpenItinerary"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="14dp"
+        android:text="✈  Mon itinéraire"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/text_white"
+        android:backgroundTint="@color/primary"
+        android:elevation="4dp"/>
+
     <!-- Search -->
     <EditText
         android:id="@+id/edtSearch"

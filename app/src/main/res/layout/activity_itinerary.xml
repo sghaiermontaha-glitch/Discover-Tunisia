@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mon itinéraire ✨"
+        android:textSize="27sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary"
+        android:layout_marginTop="15dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Organisez votre prochaine aventure en Tunisie."
+        android:textSize="14sp"
+        android:textColor="@color/text_secondary"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:id="@+id/txtItineraryCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mes lieux sélectionnés (0)"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:id="@+id/txtEmptyItinerary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Votre itinéraire est vide pour le moment.\n\nExplorez les lieux touristiques et ajoutez vos préférés ! 🌍"
+        android:textSize="16sp"
+        android:textColor="@color/text_secondary"
+        android:gravity="center"
+        android:padding="25dp"
+        android:visibility="visible"/>
+
+    <ListView
+        android:id="@+id/listItinerary"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="12dp"
+        android:visibility="gone"/>
+
+</LinearLayout>
