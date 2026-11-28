@@ -54,6 +54,17 @@ public class SiteRepository {
                 9.67
         ));
 
+        sites.add(new Site(
+                "5",
+                "Grande Mosquée de Kairouan",
+                "Un monument historique remarquable et un symbole majeur du patrimoine islamique en Tunisie.",
+                "Kairouan",
+                "Site historique",
+                R.drawable.kairouan,
+                35.6814,
+                10.1042
+        ));
+
         return sites;
     }
 }
