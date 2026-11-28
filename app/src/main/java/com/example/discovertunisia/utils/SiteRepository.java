@@ -43,6 +43,17 @@ public class SiteRepository {
                 10.3470
         ));
 
+        sites.add(new Site(
+                "4",
+                "Parc National d'Ichkeul",
+                "Un magnifique parc naturel avec un lac, des montagnes et une grande richesse écologique.",
+                "Bizerte",
+                "Nature",
+                R.drawable.ichkeul,
+                37.16,
+                9.67
+        ));
+
         return sites;
     }
 }
