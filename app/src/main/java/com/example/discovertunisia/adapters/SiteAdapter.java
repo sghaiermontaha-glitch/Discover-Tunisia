@@ -1,3 +1,4 @@
+
 package com.example.discovertunisia.adapters;
 
 import android.content.Context;
@@ -6,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
+import android.widget.ImageView;
 
 import com.example.discovertunisia.R;
 import com.example.discovertunisia.models.Site;
@@ -34,17 +36,26 @@ public class SiteAdapter extends ArrayAdapter<Site> {
 
         Site site = sites.get(position);
 
-        TextView txtNom = convertView.findViewById(R.id.txtNom);
+        ImageView imgSite =
+                convertView.findViewById(R.id.imgSite);
+
+        TextView txtNom =
+                convertView.findViewById(R.id.txtNom);
+
         TextView txtGouvernorat =
                 convertView.findViewById(R.id.txtGouvernorat);
+
         TextView txtCategorie =
                 convertView.findViewById(R.id.txtCategorie);
+
         TextView txtDescription =
                 convertView.findViewById(R.id.txtDescription);
 
+        imgSite.setImageResource(site.getImageResId());
+
         txtNom.setText(site.getNom());
-        txtGouvernorat.setText(site.getGouvernorat());
-        txtCategorie.setText(site.getCategorie());
+        txtGouvernorat.setText("📍 " + site.getGouvernorat());
+        txtCategorie.setText("✦ " + site.getCategorie());
         txtDescription.setText(site.getDescription());
 
         return convertView;

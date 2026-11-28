@@ -1,5 +1,6 @@
 package com.example.discovertunisia.utils;
 
+import com.example.discovertunisia.R;
 import com.example.discovertunisia.models.Site;
 import java.util.ArrayList;
 
@@ -9,26 +10,24 @@ public class SiteRepository {
 
         ArrayList<Site> sites = new ArrayList<>();
 
-        // Site 1 : Carthage
         sites.add(new Site(
                 "1",
                 "Carthage",
-                "Un site historique célèbre qui témoigne de la civilisation carthaginoise.",
+                "Découvrez les vestiges de l'ancienne civilisation carthaginoise.",
                 "Tunis",
-                "Culture",
-                0,
+                "Site historique",
+                R.drawable.carthage,
                 36.8529,
                 10.3233
         ));
 
-
         sites.add(new Site(
                 "2",
                 "Amphithéâtre d'El Jem",
-                "Un magnifique monument romain situé dans la ville d'El Jem.",
+                "Un magnifique monument romain classé au patrimoine mondial.",
                 "Mahdia",
-                "Histoire",
-                0,
+                "Monument historique",
+                R.drawable.el_jem,
                 35.2964,
                 10.7069
         ));
@@ -38,8 +37,8 @@ public class SiteRepository {
                 "Sidi Bou Said",
                 "Un village célèbre pour ses maisons blanches et ses portes bleues.",
                 "Tunis",
-                "Village",
-                0,
+                "Village touristique",
+                R.drawable.sidi_bou_said,
                 36.8700,
                 10.3470
         ));
