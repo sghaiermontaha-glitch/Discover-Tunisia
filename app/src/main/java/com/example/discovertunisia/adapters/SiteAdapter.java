@@ -9,7 +9,10 @@ import android.widget.ArrayAdapter;
 import android.widget.TextView;
 import android.widget.ImageView;
 import android.widget.Button;
+import android.content.Intent;
+import android.widget.AdapterView;
 
+import com.example.discovertunisia.activities.SiteDetailsActivity;
 import com.example.discovertunisia.R;
 import com.example.discovertunisia.models.Site;
 
@@ -73,6 +76,22 @@ public class SiteAdapter extends ArrayAdapter<Site> {
         txtDescription.setText(site.getDescription());
 
         updateFavoriteButton(btnFavorite, site.getId());
+
+        convertView.setOnClickListener(v -> {
+
+            Intent intent = new Intent(context, SiteDetailsActivity.class);
+
+            intent.putExtra("siteId", site.getId());
+            intent.putExtra("nom", site.getNom());
+            intent.putExtra("gouvernorat", site.getGouvernorat());
+            intent.putExtra("categorie", site.getCategorie());
+            intent.putExtra("description", site.getDescription());
+            intent.putExtra("imageResId", site.getImageResId());
+            intent.putExtra("latitude", site.getLatitude());
+            intent.putExtra("longitude", site.getLongitude());
+
+            context.startActivity(intent);
+        });
 
         btnFavorite.setOnClickListener(v -> {
 

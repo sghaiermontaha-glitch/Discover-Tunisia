@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/imgDetail"
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:scaleType="centerCrop"
+            android:contentDescription="Image du lieu touristique"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/txtDetailNom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nom du lieu"
+                android:textSize="27sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary"
+                android:fontFamily="sans-serif"/>
+
+            <TextView
+                android:id="@+id/txtDetailGouvernorat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📍 Gouvernorat"
+                android:textSize="16sp"
+                android:textColor="@color/turquoise"
+                android:layout_marginTop="10dp"/>
+
+            <TextView
+                android:id="@+id/txtDetailCategorie"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✦ Catégorie"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary"
+                android:background="@color/surface_soft"
+                android:padding="10dp"
+                android:layout_marginTop="14dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="À propos de ce lieu"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary"
+                android:layout_marginTop="24dp"/>
+
+            <TextView
+                android:id="@+id/txtDetailDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Description du lieu touristique"
+                android:textSize="16sp"
+                android:textColor="@color/text_secondary"
+                android:lineSpacingExtra="5dp"
+                android:layout_marginTop="10dp"/>
+
+            <Button
+                android:id="@+id/btnDetailFavorite"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="Ajouter aux favoris ♡"
+                android:textColor="@color/text_white"
+                android:textStyle="bold"
+                android:backgroundTint="@color/accent"
+                android:layout_marginTop="24dp"/>
+
+
+            <Button
+                android:id="@+id/btnOpenMap"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="Voir sur Google Maps 📍"
+                android:textColor="@color/text_white"
+                android:textStyle="bold"
+                android:backgroundTint="@color/primary"
+                android:layout_marginTop="12dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>
