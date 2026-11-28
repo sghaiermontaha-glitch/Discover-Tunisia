@@ -4,87 +4,117 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F4F7F8">
+    android:background="@color/background">
 
-
+    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:paddingTop="22dp"
-        android:paddingBottom="16dp"
-        android:background="#183B56">
+        android:gravity="center"
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:paddingTop="30dp"
+        android:paddingBottom="25dp"
+        android:background="@color/primary">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Discover Tunisia 🇹🇳"
-            android:textSize="28sp"
+            android:text="DISCOVER TUNISIA 🇹🇳"
+            android:textSize="27sp"
             android:textStyle="bold"
-            android:textColor="#FFFFFF"
+            android:letterSpacing="0.04"
+            android:textColor="@color/text_white"
             android:gravity="center"/>
 
+        <View
+            android:layout_width="48dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="12dp"
+            android:background="@color/secondary"/>
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Explorez la beauté de la Tunisie"
-            android:textSize="15sp"
-            android:textColor="#BFE8E5"
+            android:text="Découvrez la beauté de la Tunisie"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif"
+            android:textColor="@color/secondary_light"
             android:gravity="center"
-            android:layout_marginTop="7dp"/>
+            android:layout_marginTop="12dp"/>
 
     </LinearLayout>
 
-    <!-- Welcome title -->
+    <!-- Welcome -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Explorez nos destinations ✨"
-        android:textSize="20sp"
+        android:textSize="21sp"
         android:textStyle="bold"
-        android:textColor="#183B56"
-        android:paddingStart="18dp"
-        android:paddingEnd="18dp"
-        android:paddingTop="18dp"
-        android:paddingBottom="10dp"/>
+        android:fontFamily="sans-serif"
+        android:textColor="@color/primary"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="12dp"/>
 
+    <!-- Favorites Button -->
+    <Button
+        android:id="@+id/btnOpenFavorites"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="14dp"
+        android:text="♥  Mes Favoris"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/text_white"
+        android:backgroundTint="@color/accent"
+        android:elevation="4dp"/>
+
+    <!-- Search -->
     <EditText
         android:id="@+id/edtSearch"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:background="#FFFFFF"
-        android:elevation="3dp"
-        android:hint="🔍 Rechercher une destination..."
-        android:textColor="#183B56"
-        android:textColorHint="#89969F"
+        android:layout_height="54dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:background="@drawable/bg_search"
+        android:elevation="2dp"
+        android:hint="⌕  Rechercher une destination..."
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_secondary"
         android:textSize="14sp"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:fontFamily="sans-serif"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
         android:singleLine="true"
         android:inputType="text"/>
 
-
+    <!-- Categories title -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Catégories"
+        android:text="Explorer par catégorie"
         android:textSize="17sp"
         android:textStyle="bold"
-        android:textColor="#183B56"
-        android:paddingStart="18dp"
-        android:paddingTop="18dp"
-        android:paddingBottom="8dp"/>
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/primary"
+        android:paddingStart="20dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="12dp"/>
 
+    <!-- Categories -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:scrollbars="none"
-        android:paddingStart="14dp"
-        android:paddingEnd="14dp">
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -94,64 +124,70 @@
             <TextView
                 android:id="@+id/catAll"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
+                android:layout_height="44dp"
                 android:text="Tous"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/text_white"
                 android:textStyle="bold"
+                android:textSize="14sp"
                 android:gravity="center"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-                android:background="#159A9C"/>
+                android:paddingStart="23dp"
+                android:paddingEnd="23dp"
+                android:background="@drawable/bg_category_selected"/>
 
             <TextView
                 android:id="@+id/catHistory"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
+                android:layout_height="44dp"
                 android:text="Histoire"
-                android:textColor="#183B56"
+                android:textColor="@color/primary"
+                android:textSize="14sp"
                 android:gravity="center"
-                android:paddingStart="18dp"
-                android:paddingEnd="18dp"
-                android:layout_marginStart="8dp"
-                android:background="#DCEFED"/>
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:layout_marginStart="9dp"
+                android:background="@drawable/bg_category"/>
 
             <TextView
                 android:id="@+id/catNature"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
+                android:layout_height="44dp"
                 android:text="Nature"
-                android:textColor="#183B56"
+                android:textColor="@color/primary"
+                android:textSize="14sp"
                 android:gravity="center"
-                android:paddingStart="18dp"
-                android:paddingEnd="18dp"
-                android:layout_marginStart="8dp"
-                android:background="#DCEFED"/>
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:layout_marginStart="9dp"
+                android:background="@drawable/bg_category"/>
 
             <TextView
                 android:id="@+id/catVillage"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
+                android:layout_height="44dp"
                 android:text="Villages"
-                android:textColor="#183B56"
+                android:textColor="@color/primary"
+                android:textSize="14sp"
                 android:gravity="center"
-                android:paddingStart="18dp"
-                android:paddingEnd="18dp"
-                android:layout_marginStart="8dp"
-                android:background="#DCEFED"/>
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:layout_marginStart="9dp"
+                android:background="@drawable/bg_category"/>
 
         </LinearLayout>
     </HorizontalScrollView>
 
-
+    <!-- Sites -->
     <ListView
         android:id="@+id/listSites"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:divider="@android:color/transparent"
-        android:dividerHeight="4dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="12dp"
+        android:dividerHeight="12dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="16dp"
         android:clipToPadding="false"/>
 
 </LinearLayout>

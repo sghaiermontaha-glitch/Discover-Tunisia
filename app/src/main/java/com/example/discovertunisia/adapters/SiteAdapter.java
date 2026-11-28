@@ -98,6 +98,7 @@ public class SiteAdapter extends ArrayAdapter<Site> {
         return convertView;
     }
 
+
     private void updateFavoriteButton(Button button, String siteId) {
 
         Set<String> favorites = preferences.getStringSet(
@@ -106,15 +107,26 @@ public class SiteAdapter extends ArrayAdapter<Site> {
         );
 
         if (favorites.contains(siteId)) {
-            button.setText(" Ajouté aux favoris ❤️");
+
+            button.setText("Ajouté aux favoris ❤️");
+
             button.setBackgroundTintList(
-                    android.content.res.ColorStateList.valueOf(0xFFE56B83)
+                    android.content.res.ColorStateList.valueOf(
+                            context.getResources().getColor(R.color.accent)
+                    )
             );
+
         } else {
-            button.setText(" Ajouter aux favoris ♡");
+
+            button.setText("Ajouter aux favoris ♡");
+
             button.setBackgroundTintList(
-                    android.content.res.ColorStateList.valueOf(0xFF159A9C)
+                    android.content.res.ColorStateList.valueOf(
+                            context.getResources().getColor(R.color.primary)
+                    )
             );
         }
     }
+
 }
+

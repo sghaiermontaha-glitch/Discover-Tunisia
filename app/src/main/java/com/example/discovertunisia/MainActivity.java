@@ -1,14 +1,18 @@
+
 package com.example.discovertunisia;
 
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.content.Intent;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.discovertunisia.activities.FavoritesActivity;
 import com.example.discovertunisia.adapters.SiteAdapter;
 import com.example.discovertunisia.models.Site;
 import com.example.discovertunisia.utils.SiteRepository;
@@ -20,6 +24,7 @@ public class MainActivity extends AppCompatActivity {
 
     private ListView listSites;
     private EditText edtSearch;
+    private Button btnOpenFavorites;
 
     private TextView catAll;
     private TextView catHistory;
@@ -39,24 +44,30 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Récupération des composants
         listSites = findViewById(R.id.listSites);
         edtSearch = findViewById(R.id.edtSearch);
+        btnOpenFavorites = findViewById(R.id.btnOpenFavorites);
 
         catAll = findViewById(R.id.catAll);
         catHistory = findViewById(R.id.catHistory);
         catNature = findViewById(R.id.catNature);
         catVillage = findViewById(R.id.catVillage);
 
-        // Chargement des sites
+        btnOpenFavorites.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    FavoritesActivity.class
+            );
+            startActivity(intent);
+        });
+
         allSites = SiteRepository.getSites();
         displayedSites = new ArrayList<>(allSites);
 
-        // Création de l'adapter
         adapter = new SiteAdapter(this, displayedSites);
         listSites.setAdapter(adapter);
 
-        // Recherche
+
         edtSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(
@@ -85,14 +96,13 @@ public class MainActivity extends AppCompatActivity {
         updateCategoryDesign();
     }
 
-    // Sélection d'une catégorie
     private void selectCategory(String category) {
         selectedCategory = category;
         updateCategoryDesign();
         filterSites();
     }
 
-    // Mise à jour du design des catégories
+
     private void updateCategoryDesign() {
 
         TextView[] categories = {
@@ -106,16 +116,29 @@ public class MainActivity extends AppCompatActivity {
         for (int i = 0; i < categories.length; i++) {
 
             if (names[i].equals(selectedCategory)) {
-                categories[i].setBackgroundColor(0xFF159A9C);
-                categories[i].setTextColor(0xFFFFFFFF);
+
+                categories[i].setBackgroundResource(
+                        R.drawable.bg_category_selected
+                );
+
+                categories[i].setTextColor(
+                        getResources().getColor(R.color.text_white)
+                );
+
             } else {
-                categories[i].setBackgroundColor(0xFFDCEFED);
-                categories[i].setTextColor(0xFF183B56);
+
+                categories[i].setBackgroundResource(
+                        R.drawable.bg_category
+                );
+
+                categories[i].setTextColor(
+                        getResources().getColor(R.color.primary)
+                );
             }
         }
     }
 
-    // Recherche et filtrage
+
     private void filterSites() {
 
         displayedSites.clear();

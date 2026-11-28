@@ -5,66 +5,85 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:layout_marginStart="12dp"
-    android:layout_marginEnd="12dp"
-    android:layout_marginTop="10dp"
-    android:layout_marginBottom="10dp"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginTop="9dp"
+    android:layout_marginBottom="9dp"
     android:padding="12dp"
     android:background="@drawable/bg_site_card"
-    android:elevation="6dp"
+    android:elevation="4dp"
     android:clipToOutline="true">
 
-
+    <!-- Image du site -->
     <ImageView
         android:id="@+id/imgSite"
         android:layout_width="match_parent"
-        android:layout_height="190dp"
+        android:layout_height="205dp"
         android:scaleType="centerCrop"
-        android:contentDescription="Image du site touristique" />
+        android:contentDescription="Image du site touristique"/>
 
+    <!-- Nom -->
     <TextView
         android:id="@+id/txtNom"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="21sp"
+        android:textSize="22sp"
         android:textStyle="bold"
-        android:textColor="#183B56"
-        android:layout_marginTop="10dp" />
+        android:fontFamily="sans-serif"
+        android:textColor="@color/primary"
+        android:layout_marginTop="15dp"/>
 
+    <!-- Gouvernorat -->
     <TextView
         android:id="@+id/txtGouvernorat"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="14sp"
-        android:textColor="#159A9C"
-        android:layout_marginTop="5dp" />
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/turquoise"
+        android:layout_marginTop="6dp"/>
 
+    <!-- Catégorie -->
     <TextView
         android:id="@+id/txtCategorie"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="14sp"
-        android:textColor="#D47A45"
-        android:layout_marginTop="4dp" />
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/secondary"
+        android:background="@color/surface_soft"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:layout_marginTop="9dp"/>
 
+    <!-- Description -->
     <TextView
         android:id="@+id/txtDescription"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="14sp"
-        android:textColor="#555555"
-        android:layout_marginTop="7dp" />
+        android:fontFamily="sans-serif"
+        android:textColor="@color/text_secondary"
+        android:lineSpacingExtra="4dp"
+        android:maxLines="3"
+        android:ellipsize="end"
+        android:layout_marginTop="11dp"/>
 
+    <!-- Favorite button -->
     <Button
         android:id="@+id/btnFavorite"
         android:layout_width="wrap_content"
-        android:layout_height="45dp"
-        android:text="Ajouter aux favoris❤️"
-        android:textColor="#FFFFFF"
-        android:textSize="14sp"
+        android:layout_height="46dp"
+        android:text="Ajouter aux favoris ❤️"
+        android:textColor="@color/text_white"
+        android:textSize="13sp"
         android:textStyle="bold"
-        android:backgroundTint="#159A9C"
+        android:fontFamily="sans-serif-medium"
+        android:backgroundTint="@color/primary"
         android:layout_gravity="end"
-        android:layout_marginTop="10dp"/>
+        android:layout_marginTop="12dp"/>
 
 </LinearLayout>
