@@ -55,4 +55,16 @@
         android:textColor="#555555"
         android:layout_marginTop="7dp" />
 
+    <Button
+        android:id="@+id/btnFavorite"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:text="Ajouter aux favoris❤️"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:backgroundTint="#159A9C"
+        android:layout_gravity="end"
+        android:layout_marginTop="10dp"/>
+
 </LinearLayout>
